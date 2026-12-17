@@ -1,0 +1,71 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книжная полка — библиотека</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="logo">
+            <a href="{% url 'book_list_page' %}">Книжная полка</a>
+        </div>
+        <div class="header-note">Дом для хороших историй</div>
+    </div>
+</header>
+
+<main class="container">
+    <div class="eyebrow">Наша коллекция</div>
+    <h1>Книги библиотеки</h1>
+    <p class="subtitle">
+        Подборка доступных книг для чтения и новых открытий.
+    </p>
+
+    <ul class="book-list">
+        {% for book in page %}
+            <li class="book-item">
+                <h2 class="book-title">
+                    <a href="{% url 'book_detail_page' book.id %}">
+                        {{ book.title }}
+                    </a>
+                </h2>
+
+                <p class="book-info">Автор: {{ book.author }}</p>
+                <p class="book-info">Год издания: {{ book.year }}</p>
+                <p class="book-info">
+                    Жанры: {{ book.genres.all|join:", "|default:"—" }}
+                </p>
+            </li>
+        {% empty %}
+            <li class="empty-message">
+                Пока здесь нет книг. Загляните немного позже.
+            </li>
+        {% endfor %}
+    </ul>
+
+    <div class="pagination">
+        {% if page.has_previous %}
+            <a href="?page={{ page.previous_page_number }}">← Назад</a>
+        {% endif %}
+
+        <span class="page-number">
+            Страница {{ page.number }} из {{ page.paginator.num_pages }}
+        </span>
+
+        {% if page.has_next %}
+            <a href="?page={{ page.next_page_number }}">Вперёд →</a>
+        {% endif %}
+    </div>
+</main>
+
+<footer class="footer">
+    Книжная полка · 2026
+</footer>
+
+</body>
+</html>

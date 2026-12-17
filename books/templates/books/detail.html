@@ -1,0 +1,20 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ book.title }}</title>
+</head>
+<body>
+    <h1>{{ book.title }}</h1>
+
+    <p>Автор: {{ book.author }}</p>
+    <p>Год выпуска: {{ book.year }}</p>
+
+    <p>Жанры: {{ book.genres.all|join:", "|default:"—" }}</p>
+
+    <p>Доступна: {{ book.is_available|yesno:"да,нет" }}</p>
+
+    <a href="{% url 'book_list_page' %}">← К списку</a>
+</body>
+</html>
