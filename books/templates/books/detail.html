@@ -1,20 +1,109 @@
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>{{ book.title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ book.title }} — Книжная полка</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
 </head>
 <body>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="logo">
+            <a href="{% url 'book_list_page' %}">Книжная полка</a>
+        </div>
+        <div class="header-note">Ваша домашняя библиотека</div>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="eyebrow">Карточка книги</div>
+
     <h1>{{ book.title }}</h1>
 
-    <p>Автор: {{ book.author }}</p>
-    <p>Год выпуска: {{ book.year }}</p>
+    {% if book.is_full_version %}
+        <div class="full-version">
+            <span class="full-version-icon">✓</span>
+            Полная версия для скачивания
+        </div>
+    {% endif %}
 
-    <p>Жанры: {{ book.genres.all|join:", "|default:"—" }}</p>
+    <p class="subtitle">
+        Подробная информация об издании
+    </p>
 
-    <p>Доступна: {{ book.is_available|yesno:"да,нет" }}</p>
+    <section class="detail-card">
 
-    <a href="{% url 'book_list_page' %}">← К списку</a>
+        <div class="book-detail-layout">
+
+            <div class="book-cover">
+                {% if book.cover_url %}
+                    <img src="{{ book.cover_url }}"
+                         alt="Обложка книги {{ book.title }}">
+                {% else %}
+                    <div class="cover-placeholder">
+                        <span>Книжная полка</span>
+                        <strong>{{ book.title }}</strong>
+                        <small>{{ book.author }}</small>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="book-description">
+
+                <div class="detail-row">
+                    <div class="detail-label">Автор</div>
+                    <div class="detail-value">{{ book.author }}</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Год издания</div>
+                    <div class="detail-value">{{ book.year }}</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Жанры</div>
+                    <div class="detail-value">
+                        {{ book.genres.all|join:", "|default:"—" }}
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Статус</div>
+                    <div class="detail-value">
+                        {% if book.is_available %}
+                            <span class="status available">Доступна</span>
+                        {% else %}
+                            <span class="status unavailable">Выдана</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if book.download_url %}
+                    <a class="download-button"
+                       href="{{ book.download_url }}">
+                        Скачать книгу
+                    </a>
+                {% endif %}
+
+                <a class="back-link" href="{% url 'book_list_page' %}">
+                    ← Вернуться к каталогу
+                </a>
+
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    Книжная полка · Домашняя библиотека
+</footer>
+
 </body>
 </html>

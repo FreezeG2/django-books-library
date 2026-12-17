@@ -178,6 +178,130 @@ h1 {
     border-top: 1px solid #d9cbbb;
 }
 
+/* Расположение обложки и информации */
+.book-detail-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.book-cover {
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 2 / 3;
+    background-color: #e8dfd1;
+    border: 1px solid #d9cbbb;
+    padding: 8px;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.cover-placeholder {
+    height: 100%;
+    background: #493629;
+    color: #f5eee3;
+    border: 2px solid #a17a52;
+    outline: 1px solid #a17a52;
+    outline-offset: -9px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.cover-placeholder span {
+    color: #d8c5ad;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.cover-placeholder strong {
+    font-size: 25px;
+    font-weight: normal;
+    margin: 25px 0;
+}
+
+.cover-placeholder small {
+    color: #d8c5ad;
+    font-size: 14px;
+}
+
+.book-description {
+    min-width: 0;
+}
+
+.book-description .detail-row:first-child {
+    padding-top: 0;
+}
+
+/* Статус книги */
+.status {
+    display: inline-block;
+    padding: 5px 12px;
+    font-size: 14px;
+    border: 1px solid;
+}
+
+.available {
+    color: #526b43;
+    border-color: #a7b895;
+    background: #edf1e8;
+}
+
+.unavailable {
+    color: #934b3e;
+    border-color: #c99c91;
+    background: #f5e9e5;
+}
+
+/* Кнопка скачивания */
+.book-description .download-button {
+    display: block;
+    width: fit-content;
+    margin-top: 25px;
+    padding: 12px 24px;
+    background-color: #493629;
+    color: #f5eee3;
+    text-decoration: none;
+    border: 1px solid #493629;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.book-description .download-button:hover {
+    background-color: #f3eee5;
+    color: #493629;
+}
+
+/* Кнопка возврата */
+.book-description .back-link {
+    display: block;
+    width: fit-content;
+    margin-top: 25px;
+}
+
+/* Адаптация для телефонов */
+@media (max-width: 650px) {
+    .book-detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .book-cover {
+        max-width: 220px;
+        margin: 0 auto;
+    }
+}
+
 @media (max-width: 600px) {
     .header-inner {
         flex-direction: column;
@@ -199,4 +323,22 @@ h1 {
     .detail-card {
         padding: 20px;
     }
+}
+/* Отметка полной версии */
+.full-version {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 7px 15px;
+    background-color: #e8eee1;
+    border: 1px solid #a7b895;
+    color: #526b43;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.full-version-icon {
+    font-weight: bold;
+    font-size: 16px;
 }
